@@ -1,0 +1,40 @@
+html-images/fast: 126 captured, 4 window-region transitions, 4.17s
+    extremes (reader body mean RGB, near-black fraction, very-dark fraction):
+    min mean ('0000.jpg', 0.0004, 73.15184231441742, 0.0, 0.0, 2) max black ('0000.jpg', 0.0004, 73.15184231441742, 0.0, 0.0, 2)
+    one-frame darkness drops greater than 5 RGB levels: []
+    region transitions: [('0000.jpg', 0.0004, 2), ('0032.jpg', 1.0717, 1), ('0057.jpg', 1.9555, 2), ('0080.jpg', 2.6898, 1), ('0103.jpg', 3.532, 2)]
+html-images/slow: 180 captured, 14 window-region transitions, 5.97s
+    extremes (reader body mean RGB, near-black fraction, very-dark fraction):
+    min mean ('0000.jpg', 0.0008, 73.15184231441742, 0.0, 0.0, 2) max black ('0000.jpg', 0.0008, 73.15184231441742, 0.0, 0.0, 2)
+    one-frame darkness drops greater than 5 RGB levels: []
+    region transitions: [('0000.jpg', 0.0008, 2), ('0032.jpg', 1.067, 1), ('0041.jpg', 1.4085, 2), ('0054.jpg', 1.8006, 1), ('0064.jpg', 2.1457, 2), ('0076.jpg', 2.5338, 1), ('0087.jpg', 2.9001, 2), ('0100.jpg', 3.3411, 1), ('0110.jpg', 3.6928, 2), ('0121.jpg', 4.0338, 0), ('0122.jpg', 4.0769, 2), ('0123.jpg', 4.1049, 1), ('0134.jpg', 4.4737, 2), ('0144.jpg', 4.8006, 1), ('0154.jpg', 5.1425, 2)]
+html-images-live-only/fast: 126 captured, 0 window-region transitions, 4.17s
+    extremes (reader body mean RGB, near-black fraction, very-dark fraction):
+    min mean ('0000.jpg', 0.0003, 73.1088365079365, 0.0, 0.0, 2) max black ('0000.jpg', 0.0003, 73.1088365079365, 0.0, 0.0, 2)
+    one-frame darkness drops greater than 5 RGB levels: []
+    region transitions: [('0000.jpg', 0.0003, 2)]
+html-images-live-only/slow: 180 captured, 0 window-region transitions, 5.97s
+    extremes (reader body mean RGB, near-black fraction, very-dark fraction):
+    min mean ('0000.jpg', 0.0003, 73.1088365079365, 0.0, 0.0, 2) max black ('0000.jpg', 0.0003, 73.1088365079365, 0.0, 0.0, 2)
+    one-frame darkness drops greater than 5 RGB levels: []
+    region transitions: [('0000.jpg', 0.0003, 2)]
+html-no-images/fast: 126 captured, 4 window-region transitions, 4.17s
+    extremes (reader body mean RGB, near-black fraction, very-dark fraction):
+    min mean ('0000.jpg', 0.0003, 74.56769682539682, 0.0, 0.0, 2) max black ('0000.jpg', 0.0003, 74.56769682539682, 0.0, 0.0, 2)
+    one-frame darkness drops greater than 5 RGB levels: []
+    region transitions: [('0000.jpg', 0.0003, 2), ('0031.jpg', 1.0335, 1), ('0056.jpg', 1.9497, 2), ('0080.jpg', 2.6841, 1), ('0105.jpg', 3.5545, 2)]
+html-no-images/slow: 180 captured, 12 window-region transitions, 5.97s
+    extremes (reader body mean RGB, near-black fraction, very-dark fraction):
+    min mean ('0000.jpg', 0.0003, 74.56769682539682, 0.0, 0.0, 2) max black ('0000.jpg', 0.0003, 74.56769682539682, 0.0, 0.0, 2)
+    one-frame darkness drops greater than 5 RGB levels: []
+    region transitions: [('0000.jpg', 0.0003, 2), ('0032.jpg', 1.0671, 1), ('0041.jpg', 1.4239, 2), ('0054.jpg', 1.8004, 1), ('0064.jpg', 2.1478, 2), ('0076.jpg', 2.5336, 1), ('0086.jpg', 2.8924, 2), ('0100.jpg', 3.3584, 1), ('0110.jpg', 3.706, 2), ('0121.jpg', 4.0337, 1), ('0131.jpg', 4.367, 2), ('0144.jpg', 4.8001, 1), ('0154.jpg', 5.1574, 2)]
+native-images/fast: 126 captured, 0 window-region transitions, 4.17s
+    extremes (reader body mean RGB, near-black fraction, very-dark fraction):
+    min mean ('0040.jpg', 1.3922, 22.722338095238094, 1.4285714285714285e-05, 0.9107428571428572, 0) max black ('0034.jpg', 1.1562, 23.115404761904763, 5.714285714285714e-05, 0.9090095238095238, 0)
+    one-frame darkness drops greater than 5 RGB levels: []
+    region transitions: [('0000.jpg', 0.0004, 0)]
+native-images/slow: 180 captured, 0 window-region transitions, 5.97s
+    extremes (reader body mean RGB, near-black fraction, very-dark fraction):
+    min mean ('0076.jpg', 2.5338, 22.907271428571427, 9.523809523809523e-06, 0.9103666666666667, 0) max black ('0054.jpg', 1.8021, 23.81162380952381, 3.3333333333333335e-05, 0.907204761904762, 0)
+    one-frame darkness drops greater than 5 RGB levels: []
+    region transitions: [('0000.jpg', 0.0003, 0)]

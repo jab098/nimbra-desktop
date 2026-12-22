@@ -1,0 +1,15 @@
+html/fast: 152 captured, 4 window-region transitions, 4.19s
+    extremes (reader body mean RGB, near-black fraction, very-dark fraction):
+    min mean ('0054.jpg', 1.2639, 39.303997774598635, 0.0, 0.08285646161182642, 1) max black ('0000.jpg', 0.0007, 45.18961055476077, 0.0, 0.0, 2)
+    one-frame darkness drops greater than 5 RGB levels: []
+    region transitions: [('0000.jpg', 0.0007, 2), ('0048.jpg', 1.0577, 1), ('0072.jpg', 1.9357, 2), ('0103.jpg', 2.6414, 1), ('0123.jpg', 3.5098, 2)]
+html/repeat: 305 captured, 24 window-region transitions, 9.00s
+    extremes (reader body mean RGB, near-black fraction, very-dark fraction):
+    min mean ('0000.jpg', 0.0007, 45.18961055476077, 0.0, 0.0, 2) max black ('0000.jpg', 0.0007, 45.18961055476077, 0.0, 0.0, 2)
+    one-frame darkness drops greater than 5 RGB levels: []
+    region transitions: [('0000.jpg', 0.0007, 2), ('0050.jpg', 1.0514, 1), ('0059.jpg', 1.402, 2), ('0070.jpg', 1.6986, 1), ('0078.jpg', 2.0261, 2), ('0090.jpg', 2.3397, 1), ('0098.jpg', 2.6671, 2), ('0111.jpg', 2.9972, 1), ('0120.jpg', 3.356, 2), ('0132.jpg', 3.6524, 1), ('0140.jpg', 3.9996, 2), ('0151.jpg', 4.2931, 1), ('0159.jpg', 4.6189, 2), ('0173.jpg', 4.9521, 1), ('0181.jpg', 5.3082, 2), ('0192.jpg', 5.5895, 1), ('0201.jpg', 5.9185, 2), ('0213.jpg', 6.2471, 1), ('0223.jpg', 6.5907, 2), ('0235.jpg', 6.9025, 1), ('0243.jpg', 7.2439, 2), ('0255.jpg', 7.544, 1), ('0265.jpg', 7.9052, 2), ('0276.jpg', 8.2032, 1), ('0285.jpg', 8.5429, 2)]
+html/slow: 242 captured, 12 window-region transitions, 6.00s
+    extremes (reader body mean RGB, near-black fraction, very-dark fraction):
+    min mean ('0102.jpg', 2.5164, 43.25586711174694, 0.0, 0.0, 2) max black ('0000.jpg', 0.0324, 45.18961055476077, 0.0, 0.0, 2)
+    one-frame darkness drops greater than 5 RGB levels: []
+    region transitions: [('0000.jpg', 0.0324, 2), ('0047.jpg', 1.0421, 1), ('0057.jpg', 1.4036, 2), ('0075.jpg', 1.7931, 1), ('0085.jpg', 2.2003, 2), ('0103.jpg', 2.5487, 1), ('0113.jpg', 2.8879, 2), ('0131.jpg', 3.2938, 1), ('0142.jpg', 3.6512, 2), ('0160.jpg', 4.044, 1), ('0171.jpg', 4.4013, 2), ('0188.jpg', 4.7908, 1), ('0197.jpg', 5.1523, 2)]

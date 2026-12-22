@@ -1,0 +1,30 @@
+html/fast: 136 captured, 4 window-region transitions, 4.18s
+    extremes (reader body mean RGB, near-black fraction, very-dark fraction):
+    min mean ('0041.jpg', 1.3283, 39.303997774598635, 0.0, 0.08285646161182642, 1) max black ('0000.jpg', 0.0004, 45.18961055476077, 0.0, 0.0, 2)
+    one-frame darkness drops greater than 5 RGB levels: []
+    region transitions: [('0000.jpg', 0.0004, 2), ('0035.jpg', 1.0962, 1), ('0058.jpg', 1.9888, 2), ('0087.jpg', 2.6909, 1), ('0111.jpg', 3.6286, 2)]
+html/repeat: 553 captured, 48 window-region transitions, 16.98s
+    extremes (reader body mean RGB, near-black fraction, very-dark fraction):
+    min mean ('0000.jpg', 0.0005, 45.18961055476077, 0.0, 0.0, 2) max black ('0000.jpg', 0.0005, 45.18961055476077, 0.0, 0.0, 2)
+    one-frame darkness drops greater than 5 RGB levels: []
+    region transitions: [('0000.jpg', 0.0005, 2), ('0032.jpg', 1.0726, 1), ('0041.jpg', 1.4185, 2), ('0053.jpg', 1.7032, 1), ('0062.jpg', 2.0596, 2), ('0075.jpg', 2.359, 1), ('0084.jpg', 2.7132, 2), ('0097.jpg', 3.0156, 1), ('0107.jpg', 3.356, 2), ('0120.jpg', 3.6517, 1), ('0129.jpg', 3.996, 2), ('0141.jpg', 4.3071, 1), ('0151.jpg', 4.6515, 2), ('0163.jpg', 4.9638, 1), ('0172.jpg', 5.3225, 2), ('0183.jpg', 5.6351, 1), ('0192.jpg', 5.996, 2), ('0203.jpg', 6.2609, 1), ('0211.jpg', 6.6022, 2), ('0224.jpg', 6.9025, 1), ('0233.jpg', 7.2444, 2), ('0246.jpg', 7.5768, 1), ('0255.jpg', 7.9173, 2), ('0267.jpg', 8.2134, 1), ('0275.jpg', 8.5405, 2), ('0288.jpg', 8.8774, 1), ('0297.jpg', 9.2296, 2), ('0308.jpg', 9.491, 1), ('0318.jpg', 9.8721, 2), ('0328.jpg', 10.1497, 1), ('0337.jpg', 10.4941, 2), ('0351.jpg', 10.824, 1), ('0359.jpg', 11.1814, 2), ('0368.jpg', 11.4533, 1), ('0376.jpg', 11.7761, 2), ('0390.jpg', 12.1058, 1), ('0398.jpg', 12.4312, 2), ('0412.jpg', 12.7652, 1), ('0422.jpg', 13.1055, 2), ('0434.jpg', 13.4018, 1), ('0444.jpg', 13.7631, 2), ('0453.jpg', 14.1033, 1), ('0462.jpg', 14.4635, 2), ('0472.jpg', 14.7013, 1), ('0480.jpg', 15.0585, 2), ('0492.jpg', 15.3546, 1), ('0500.jpg', 15.6677, 2), ('0514.jpg', 16.0134, 1), ('0522.jpg', 16.3232, 2)]
+html/slow: 204 captured, 12 window-region transitions, 5.99s
+    extremes (reader body mean RGB, near-black fraction, very-dark fraction):
+    min mean ('0082.jpg', 2.5558, 43.25586711174694, 0.0, 0.0, 2) max black ('0000.jpg', 0.0004, 45.18961055476077, 0.0, 0.0, 2)
+    one-frame darkness drops greater than 5 RGB levels: []
+    region transitions: [('0000.jpg', 0.0004, 2), ('0031.jpg', 1.0667, 1), ('0041.jpg', 1.4253, 2), ('0059.jpg', 1.8052, 1), ('0068.jpg', 2.1428, 2), ('0083.jpg', 2.587, 1), ('0092.jpg', 2.9418, 2), ('0109.jpg', 3.304, 1), ('0118.jpg', 3.6463, 2), ('0137.jpg', 4.0553, 1), ('0146.jpg', 4.3949, 2), ('0160.jpg', 4.8453, 1), ('0170.jpg', 5.1925, 2)]
+native/fast: 128 captured, 0 window-region transitions, 4.19s
+    extremes (reader body mean RGB, near-black fraction, very-dark fraction):
+    min mean ('0045.jpg', 1.494, 17.784601587301587, 9.523809523809523e-06, 0.9790380952380953, 0) max black ('0000.jpg', 0.0004, 24.28681746031746, 5.238095238095238e-05, 0.8406619047619047, 0)
+    one-frame darkness drops greater than 5 RGB levels: []
+    region transitions: [('0000.jpg', 0.0004, 0)]
+native/repeat: 597 captured, 0 window-region transitions, 16.96s
+    extremes (reader body mean RGB, near-black fraction, very-dark fraction):
+    min mean ('0036.jpg', 1.0196, 24.146298412698414, 3.809523809523809e-05, 0.8832142857142857, 0) max black ('0000.jpg', 0.0004, 24.28681746031746, 5.238095238095238e-05, 0.8406619047619047, 0)
+    one-frame darkness drops greater than 5 RGB levels: []
+    region transitions: [('0000.jpg', 0.0004, 0)]
+native/slow: 211 captured, 0 window-region transitions, 5.98s
+    extremes (reader body mean RGB, near-black fraction, very-dark fraction):
+    min mean ('0060.jpg', 1.7937, 23.625674603174602, 2.380952380952381e-05, 0.8908380952380952, 0) max black ('0000.jpg', 0.0009, 24.28681746031746, 5.238095238095238e-05, 0.8406619047619047, 0)
+    one-frame darkness drops greater than 5 RGB levels: []
+    region transitions: [('0000.jpg', 0.0009, 0)]

@@ -1,0 +1,8 @@
+html-images slow frames with visible header: 157 normal distance: 43.0
+  0122.jpg at 4.0769s: displaced by 54.0px
+html-images fast frames with visible header: 70 normal distance: 43.0
+html-images-live-only slow frames with visible header: 156 normal distance: 43.0
+  0053.jpg at 1.7671s: displaced by 54.0px
+html-images-live-only fast frames with visible header: 69 normal distance: 43.0
+html-no-images slow frames with visible header: 156 normal distance: 43.0
+html-no-images fast frames with visible header: 69 normal distance: 43.0
