@@ -113,7 +113,7 @@ def sequence(root, directory, x, y, schedule, end):
         path = directory / f'{len(frames):04d}.jpg'
         im.save(path, quality=92)
         frames.append(dict(t=round(t,4), file=path.name, views=info))
-        time.sleep(max(0, start+len(frames)/30-time.perf_counter()))
+        time.sleep(max(0, start+len(frames)/60-time.perf_counter()))
     sender.join()
     (directory/'trace.json').write_text(json.dumps(dict(input=schedule,frames=frames),indent=2))
     print(directory.name, len(frames), 'frames', flush=True)
@@ -163,13 +163,9 @@ def run(label, native=False):
                     raise RuntimeError('No actual HTML WebView2 child window')
                 v = max(visible,key=lambda v:v['rect'][2]-v['rect'][0])
                 point = (max(x+width//2,min(r-35,(v['rect'][0]+v['rect'][2])//2)), y+height//2)
-                try:
-                    with urllib.request.urlopen('http://127.0.0.1:9228/json/list',timeout=3) as response:
-                        (run_dir/'cdp-targets.json').write_bytes(response.read())
-                except Exception as error:
-                    print('CDP unavailable:',error,flush=True)
             sequence(root,run_dir/'slow',*point,[(1.0,-120),(1.75,-120),(2.5,-120),(3.25,120),(4.0,120),(4.75,120)],6)
             sequence(root,run_dir/'fast',*point,[(1+i*.04,-120) for i in range(14)]+[(2.6+i*.04,120) for i in range(14)],4.2)
+            sequence(root,run_dir/'repeat',*point,[(1+i*.65,-120 if i%2==0 else 120) for i in range(24)],17.0)
         finally:
             subprocess.run(['taskkill','/PID',str(proc.pid),'/T','/F'],capture_output=True)
             proc.wait(timeout=10)
