@@ -653,8 +653,14 @@ fn sample_threads() -> Vec<Mail> {
                 ],
                 ..Header::default()
             };
-            m.body = rich::from_html(SAMPLE_HTML).into();
-            m.html = Some(SAMPLE_HTML.into());
+            // Investigation-only synthetic receipt, selected exclusively in demo data.
+            let sample = match std::env::var("NIMBRA_PROBE_RECEIPT").as_deref() {
+                Ok("images") => include_str!("../investigations/fixture-images.html"),
+                Ok("no-images") => include_str!("../investigations/fixture-no-images.html"),
+                _ => SAMPLE_HTML,
+            };
+            m.body = rich::from_html(sample).into();
+            m.html = Some(sample.into());
             m
         },
         {

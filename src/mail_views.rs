@@ -52,7 +52,9 @@ impl Scrolled {
     /// screen ahead of the app's frame around it (`webview::moves_ahead_while_scrolling`),
     /// which its picture is drawn in step with until the scroll has stopped.
     pub fn moving(&self) -> bool {
-        crate::webview::moves_ahead_while_scrolling() && self.scrolling()
+        std::env::var_os("NIMBRA_PROBE_LIVE_ONLY").is_none()
+            && crate::webview::moves_ahead_while_scrolling()
+            && self.scrolling()
     }
 
     /// Whether it is scrolling, its emails with it or not: no pictures are taken meanwhile
@@ -378,8 +380,15 @@ impl Slot {
         } else {
             0
         };
+        let was_aside = self.standing.get() > SHOWN_AFTER;
         self.standing.set(frames);
-        frames > SHOWN_AFTER
+        let aside = frames > SHOWN_AFTER;
+        if aside != was_aside {
+            eprintln!("reader-probe: ms={} slot={} aside={aside}",
+                std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_millis(),
+                self.id);
+        }
+        aside
     }
 
     /// Asks for its height once more a moment after its width changed (`place`), and says
@@ -596,6 +605,7 @@ impl Drop for Slot {
 /// shrunk to.
 fn picture(bytes: &[u8], width: f32) -> Option<Arc<RenderImage>> {
     let read = image::load_from_memory_with_format(bytes, crate::webview::SNAPSHOT_FORMAT).ok()?;
+    eprintln!("reader-probe: capture={}x{} expected_width={width}", read.width(), read.height());
     let wanted = width.round().max(1.) as u32;
     let read = if read.width() > wanted {
         let height = (read.height() as f32 * wanted as f32 / read.width() as f32)
