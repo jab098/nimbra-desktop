@@ -6,6 +6,8 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
+import shutil
 import threading
 import time
 import urllib.request
@@ -119,9 +121,10 @@ def sequence(root, directory, x, y, schedule, end):
 def run(label, native=False):
     run_dir = out / label
     run_dir.mkdir()
-    env = dict(os.environ, NIMBRA_HOME=str(run_dir/'profile'), NIMBRA_DEMO='1',
-               NIMBRA_OPEN='5', NIMBRA_SCROLLBARS='1', NIMBRA_SIDEBAR='open',
-               WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS='--remote-debugging-port=9228')
+    profile = Path(tempfile.mkdtemp(prefix='nimbra-reader-dummy-'))
+    env = dict(os.environ, NIMBRA_HOME=str(profile), NIMBRA_DEMO='1',
+               NIMBRA_OPEN='5', NIMBRA_SCROLLBARS='1', NIMBRA_SIDEBAR='closed',
+               NIMBRA_LIST='closed', NIMBRA_LOG='1')
     env.pop('NIMBRA_THEME',None)
     if native:
         env['NIMBRA_READER']='1'
@@ -134,12 +137,23 @@ def run(label, native=False):
             height = min(720,user.GetSystemMetrics(1)-70)
             user.SetWindowPos(root,wt.HWND(-1),8,24,width,height,0)
             user.SetForegroundWindow(root)
-            time.sleep(4)
+            for attempt in range(35):
+                time.sleep(1)
+                screenshot = capture(root)
+                interior = screenshot.crop((40,90,screenshot.width-40,screenshot.height-40))
+                visible = [v for v in views(root) if v['visible'] and v['region']!=1]
+                if max(ImageStat.Stat(interior).stddev)>5 and (native or visible):
+                    break
+                if attempt in (0, 5, 15, 30):
+                    screenshot.save(run_dir/f'waiting-{attempt}.png')
+                    print(label, 'waiting',attempt,'views',views(root),flush=True)
+                    user.SetWindowPos(root,wt.HWND(-1),8,24,width-1 if attempt%2 else width,height,0)
+                    user.SetForegroundWindow(root)
             assert pid(user.GetForegroundWindow()) == proc.pid, 'Native app is not foreground'
             initial = capture(root)
             initial.save(run_dir/'initial.png')
             print(label, 'window',rectangle(root),'views',views(root),'pixel variation',ImageStat.Stat(initial).stddev,flush=True)
-            if max(ImageStat.Stat(initial).stddev)<5:
+            if max(ImageStat.Stat(initial.crop((40,90,initial.width-40,initial.height-40))).stddev)<5:
                 raise RuntimeError('Native window capture was blank')
             x,y,r,b = rectangle(root)
             point = (r-100, y+height//2)
@@ -159,7 +173,17 @@ def run(label, native=False):
         finally:
             subprocess.run(['taskkill','/PID',str(proc.pid),'/T','/F'],capture_output=True)
             proc.wait(timeout=10)
+            for logfile in profile.rglob('nimbra.log'):
+                shutil.copyfile(logfile,run_dir/'nimbra.log')
+            shutil.rmtree(profile,ignore_errors=True)
 
 print('Windows',sys.getwindowsversion(),'screen',(user.GetSystemMetrics(0),user.GetSystemMetrics(1)),flush=True)
-run('html')
-run('native',True)
+errors = []
+for label,native in [('native',True),('html',False)]:
+    try:
+        run(label,native)
+    except Exception as error:
+        print(label,repr(error),flush=True)
+        errors.append(str(error))
+if errors:
+    raise RuntimeError(errors)
