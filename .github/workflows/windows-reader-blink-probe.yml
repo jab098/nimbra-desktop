@@ -16,7 +16,7 @@ jobs:
           Invoke-WebRequest 'https://github.com/nimbra-mail/desktop/releases/download/v0.1.82/Nimbra-Portable-0.1.82.zip' -OutFile nimbra.zip
           Expand-Archive nimbra.zip -DestinationPath stock
           Get-ChildItem stock -Recurse | Select-Object FullName,Length
-          python -m pip install pillow websocket-client
+          python -m pip install pillow mss
       - name: Capture isolated sample email scrolling
         shell: pwsh
         run: |

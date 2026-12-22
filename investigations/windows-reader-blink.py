@@ -11,7 +11,8 @@ import shutil
 import threading
 import time
 import urllib.request
-from PIL import ImageGrab, ImageStat
+from PIL import Image, ImageGrab, ImageStat
+from mss import mss
 
 out = Path('observations').resolve()
 out.mkdir(exist_ok=True)
@@ -106,14 +107,21 @@ def sequence(root, directory, x, y, schedule, end):
     sender = threading.Thread(target=send)
     sender.start()
     frames = []
-    while time.perf_counter()-start < end:
-        t = time.perf_counter()-start
-        im = capture(root)
-        info = views(root)
-        path = directory / f'{len(frames):04d}.jpg'
-        im.save(path, quality=92)
-        frames.append(dict(t=round(t,4), file=path.name, views=info))
-        time.sleep(max(0, start+len(frames)/60-time.perf_counter()))
+    samples = []
+    left,top,right,bottom = rectangle(root)
+    # Save after the scroll, to keep PNG/JPEG encoding off the timing-critical path.
+    # The reader and sidebar are both in the captured client area.
+    with mss() as screen:
+        while time.perf_counter()-start < end:
+            t = time.perf_counter()-start
+            image = screen.grab(dict(left=left,top=top,width=right-left,height=bottom-top))
+            info = views(root)
+            file = f'{len(frames):04d}.jpg'
+            samples.append(image.rgb)
+            frames.append(dict(t=round(t,4), file=file, views=info))
+            time.sleep(max(0, start+len(frames)/90-time.perf_counter()))
+    for frame, sample in zip(frames,samples):
+        Image.frombytes('RGB',(right-left,bottom-top),sample).save(directory/frame['file'],quality=92)
     sender.join()
     (directory/'trace.json').write_text(json.dumps(dict(input=schedule,frames=frames),indent=2))
     print(directory.name, len(frames), 'frames', flush=True)
@@ -165,7 +173,7 @@ def run(label, native=False):
                 point = (max(x+width//2,min(r-35,(v['rect'][0]+v['rect'][2])//2)), y+height//2)
             sequence(root,run_dir/'slow',*point,[(1.0,-120),(1.75,-120),(2.5,-120),(3.25,120),(4.0,120),(4.75,120)],6)
             sequence(root,run_dir/'fast',*point,[(1+i*.04,-120) for i in range(14)]+[(2.6+i*.04,120) for i in range(14)],4.2)
-            sequence(root,run_dir/'repeat',*point,[(1+i*.65,-120 if i%2==0 else 120) for i in range(24)],17.0)
+            sequence(root,run_dir/'repeat',*point,[(1+i*.65,-120 if i%2==0 else 120) for i in range(12)],9.0)
         finally:
             subprocess.run(['taskkill','/PID',str(proc.pid),'/T','/F'],capture_output=True)
             proc.wait(timeout=10)
@@ -175,7 +183,7 @@ def run(label, native=False):
 
 print('Windows',sys.getwindowsversion(),'screen',(user.GetSystemMetrics(0),user.GetSystemMetrics(1)),flush=True)
 errors = []
-for label,native in [('native',True),('html',False)]:
+for label,native in [('html',False)]:
     try:
         run(label,native)
     except Exception as error:
