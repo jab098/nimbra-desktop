@@ -123,9 +123,9 @@ def run(label, native=False):
     run_dir.mkdir()
     profile = Path(tempfile.mkdtemp(prefix='nimbra-reader-dummy-'))
     env = dict(os.environ, NIMBRA_HOME=str(profile), NIMBRA_DEMO='1',
-               NIMBRA_OPEN='5', NIMBRA_SCROLLBARS='1', NIMBRA_SIDEBAR='closed',
+               NIMBRA_OPEN='5', NIMBRA_SCROLLBARS='1', NIMBRA_SIDEBAR='open',
                NIMBRA_LIST='closed', NIMBRA_LOG='1')
-    env.pop('NIMBRA_THEME',None)
+    env['NIMBRA_THEME']='dark'
     if native:
         env['NIMBRA_READER']='1'
     with (run_dir/'stdout.log').open('w') as log:
