@@ -1,0 +1,30 @@
+name: Windows reader scroll observation
+on:
+  push:
+    branches: [investigate/windows-reader-blink]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Download stock Windows portable release
+        shell: pwsh
+        run: |
+          Invoke-WebRequest 'https://github.com/nimbra-mail/desktop/releases/download/v0.1.82/Nimbra-Portable-0.1.82.zip' -OutFile nimbra.zip
+          Expand-Archive nimbra.zip -DestinationPath stock
+          Get-ChildItem stock -Recurse | Select-Object FullName,Length
+          python -m pip install pillow websocket-client
+      - name: Capture isolated sample email scrolling
+        shell: pwsh
+        run: |
+          $exe = (Get-ChildItem stock -Recurse -Filter nimbra.exe | Select-Object -First 1).FullName
+          python investigations/windows-reader-blink.py $exe
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: windows-reader-observation
+          path: observations/
+          if-no-files-found: warn
